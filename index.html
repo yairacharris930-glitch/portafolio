@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yaira.ch - Portafolio</title>
+
+  <!-- Bootstrap CSS: estilos principales del framework (grid, componentes, utilidades) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <!-- Bootstrap Icons: librería de íconos SVG de Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+</head>
+<body class="bg-light">
+<!-- bg-light: fondo gris muy claro en toda la página -->
+
+
+  <!-- =========================================================
+       NAVBAR — Barra de navegación fija en la parte superior
+       sticky-top: se queda pegada al hacer scroll
+       navbar-expand-lg: en pantallas grandes muestra el menú horizontal,
+                         en móvil lo colapsa en el botón hamburguesa
+  ========================================================= -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container">
+      <!-- container: centra el contenido y le da margen lateral -->
+
+      <!-- navbar-brand: logo o nombre del sitio, se resalta con fw-bold -->
+      <a class="navbar-brand fw-bold" href="#">YAIRA.CH</a>
+
+      <!-- navbar-toggler: botón hamburguesa que aparece solo en móvil
+           data-bs-toggle="collapse": indica que activa un elemento colapsable
+           data-bs-target="#navMenu": apunta al menú que va a abrir/cerrar -->
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+        <!-- navbar-toggler-icon: dibuja las tres líneas del ícono hamburguesa -->
+      </button>
+
+      <!-- collapse navbar-collapse: contenido que se oculta en móvil
+           y se despliega al tocar el botón hamburguesa -->
+      <div class="collapse navbar-collapse" id="navMenu">
+
+        <!-- navbar-nav: lista de enlaces de navegación
+             mx-auto: centra el grupo de links horizontalmente
+             gap-2: espacio entre cada item -->
+        <ul class="navbar-nav mx-auto gap-2">
+          <li class="nav-item"><a class="nav-link" href="#hero">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#proyecto">Trabajo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">Servicios-FAQ</a></li>
+        </ul>
+
+        <!-- Botón CTA al lado derecho del navbar
+             rounded-pill: bordes completamente redondeados
+             px-4: padding horizontal generoso -->
+        <a href="#faq" class="btn btn-primary rounded-pill px-4">Contrátame</a>
+
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- =========================================================
+       HERO — Sección principal de bienvenida
+       py-5: padding vertical grande (arriba y abajo)
+  ========================================================= -->
+  <section id="hero" class="bg-white py-5">
+    <div class="container">
+
+      <!-- row: fila del sistema grid de Bootstrap
+           align-items-center: alinea las columnas verticalmente al centro
+           g-5: gap (espacio) entre columnas en todas las direcciones -->
+      <div class="row align-items-center g-5">
+
+        <!-- COLUMNA IZQUIERDA: texto principal
+             col-lg-6: ocupa 6 de 12 columnas en pantallas large+
+             En móvil ocupa el 100% automáticamente -->
+        <div class="col-lg-6">
+
+          <!-- badge: pastilla de texto pequeña
+               bg-primary-subtle: fondo azul muy claro (Bootstrap 5.3+)
+               text-primary: texto en color azul principal -->
+          <span class="badge bg-primary-subtle text-primary mb-3">Disponible para freelance</span>
+
+          <!-- display-4: tipografía grande de presentación
+               fw-bold: negrita -->
+          <h1 class="display-4 fw-bold">
+            Creando piezas <span class="text-primary">Digitales Únicas.</span>
+            <!-- text-primary: colorea solo esta parte del título en azul -->
+          </h1>
+
+          <!-- text-muted: texto en gris suave
+               my-4: margin vertical (arriba y abajo) -->
+          <p class="text-muted my-4">
+            Soy un diseñador y desarrollador multidisciplinar especializado en crear
+            experiencias web minimalistas de alto rendimiento que conectan con las personas.
+          </p>
+
+          <!-- d-flex: activa flexbox en este contenedor
+               gap-3: espacio entre los botones
+               flex-wrap: si no caben en una línea, bajan a la siguiente -->
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="#proyecto" class="btn btn-primary rounded-pill px-4">Ver Proyectos</a>
+            <!-- btn-outline-secondary: botón con solo borde, sin relleno de color -->
+            <a href="#faq" class="btn btn-outline-secondary rounded-pill px-4">Mi Proceso</a>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: imagen con badge flotante -->
+        <div class="col-lg-6">
+
+          <!-- position-relative: permite que los hijos con position-absolute
+               se posicionen respecto a este contenedor -->
+          <div class="position-relative">
+
+            <!-- img-fluid: la imagen se adapta al ancho de su columna
+                 rounded-4: bordes redondeados grandes
+                 shadow: sombra suave debajo de la imagen -->
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80"
+                 alt="Workspace"
+                 class="img-fluid rounded-4 shadow"/>
+
+            <!-- Badge flotante de experiencia
+                 position-absolute: se posiciona sobre la imagen
+                 bottom-0 start-0: esquina inferior izquierda
+                 m-3: margen para separarlo del borde -->
+            <div class="position-absolute bottom-0 start-0 m-3 bg-white rounded-3 shadow p-3">
+              <!-- fs-4: font-size nivel 4 (tamaño mediano-grande) -->
+              <span class="fw-bold text-primary fs-4">08+</span>
+              <p class="text-muted small mb-0">Años de experiencia</p>
+              <!-- small: texto más pequeño que el normal
+                   mb-0: elimina el margin inferior del párrafo -->
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       PROYECTOS — Carrusel de trabajos realizados
+  ========================================================= -->
+  <section id="proyecto" class="py-5">
+    <div class="container">
+
+      <!-- carousel slide: componente carrusel de Bootstrap
+           rounded-3: bordes redondeados en el carrusel completo
+           overflow-hidden: recorta las imágenes para que respeten los bordes redondeados -->
+      <div id="carouselExampleCaptions" class="carousel slide rounded-3 overflow-hidden">
+
+        <!-- carousel-indicators: los puntitos de navegación abajo del carrusel
+             data-bs-target: indica a qué carrusel pertenecen
+             data-bs-slide-to: índice del slide al que lleva cada punto (empieza en 0) -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselExampleCaptions"
+                  data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#carouselExampleCaptions"
+                  data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#carouselExampleCaptions"
+                  data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+
+        <!-- carousel-inner: contiene todos los slides -->
+        <div class="carousel-inner">
+
+          <!-- carousel-item: cada slide individual
+               active: el primer slide debe llevar esta clase para mostrarse al cargar -->
+          <div class="carousel-item active">
+            <!-- object-fit:cover: la imagen llena el espacio sin deformarse
+                 height:600px: altura fija para todos los slides -->
+            <img src="img/compras online.png"
+                 class="d-block w-100"
+                 style="height:600px; object-fit:cover;"
+                 alt="Nexus Digital Store"/>
+            <!-- carousel-caption: texto superpuesto sobre la imagen
+                 d-none d-md-block: oculto en móvil, visible desde tablet en adelante -->
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Nexus Digital Store</h5>
+              <p>Plataforma e-commerce centrada en la experiencia del usuario.</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <img src="img/financiero.png"
+                 class="d-block w-100"
+                 style="height:600px; object-fit:cover;"
+                 alt="Apex Finance Hub"/>
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Apex Finance Hub</h5>
+              <p>Solución fintech con visualizaciones claras e interactivas.</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <img src="img/Plataforma educativa en acción.png"
+                 class="d-block w-100"
+                 style="height:600px; object-fit:cover;"
+                 alt="EduFlex Platform"/>
+            <div class="carousel-caption d-none d-md-block">
+              <h5>EduFlex Platform</h5>
+              <p>Plataforma educativa que adapta el contenido al ritmo del usuario.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Botones de navegación anterior/siguiente
+             data-bs-slide="prev/next": indica la dirección al hacer clic -->
+        <button class="carousel-control-prev" type="button"
+                data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+          <!-- carousel-control-prev-icon: dibuja la flecha izquierda automáticamente -->
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+          <!-- visually-hidden: texto invisible visualmente pero leído por lectores de pantalla -->
+        </button>
+
+        <button class="carousel-control-next" type="button"
+                data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       FAQ — Preguntas frecuentes con acordeón
+       FIX: se añadió div.container que faltaba en la versión original
+            (sin él el contenido se pegaba a los bordes de la pantalla)
+  ========================================================= -->
+  <section id="faq" class="py-5">
+    <div class="container">
+      <!-- container: añadido en el fix, centra y limita el ancho del contenido -->
+
+      <!-- justify-content-center: centra la columna horizontalmente en la fila -->
+      <div class="row justify-content-center">
+
+        <!-- col-lg-6 col-md-8: la columna ocupa 6/12 en desktop y 8/12 en tablet
+             Esto crea el efecto de columna angosta centrada -->
+        <div class="col-lg-6 col-md-8">
+
+          <h2 class="fw-bold mb-4 text-center">Servicios y preguntas frecuentes</h2>
+
+          <!-- accordion accordion-flush: componente acordeón de Bootstrap
+               accordion-flush: elimina los bordes laterales y redondeados
+               id: necesario para que los items sepan a qué acordeón pertenecen -->
+          <div class="accordion accordion-flush" id="accordionFlushExample">
+
+            <!-- accordion-item: cada pregunta/respuesta individual -->
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <!-- accordion-button: el botón clickeable con la pregunta
+                     collapsed: estado inicial cerrado (sin esta clase aparece abierto)
+                     data-bs-toggle="collapse": activa el comportamiento de colapsar
+                     data-bs-target: apunta al panel de respuesta que controla -->
+                <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#flush-collapseOne"
+                        aria-expanded="false" aria-controls="flush-collapseOne">
+                  ¿Cómo trabajo?
+                </button>
+              </h2>
+              <!-- accordion-collapse collapse: panel de respuesta, oculto por defecto
+                   data-bs-parent: hace que solo un item esté abierto a la vez -->
+              <div id="flush-collapseOne" class="accordion-collapse collapse"
+                   data-bs-parent="#accordionFlushExample">
+                <div class="accordion-body">
+                  Trabajo bajo un enfoque centrado en el usuario, iniciando con un análisis
+                  de necesidades, seguido de diseño, desarrollo y pruebas.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo"
+                        aria-expanded="false" aria-controls="flush-collapseTwo">
+                  ¿Qué servicios ofrezco?
+                </button>
+              </h2>
+              <div id="flush-collapseTwo" class="accordion-collapse collapse"
+                   data-bs-parent="#accordionFlushExample">
+                <div class="accordion-body">
+                  Ofrezco desarrollo de aplicaciones web y móviles, diseño de interfaces (UI/UX),
+                  integración de bases de datos y soluciones digitales personalizadas.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#flush-collapseThree"
+                        aria-expanded="false" aria-controls="flush-collapseThree">
+                  Tiempo de entrega
+                </button>
+              </h2>
+              <div id="flush-collapseThree" class="accordion-collapse collapse"
+                   data-bs-parent="#accordionFlushExample">
+                <div class="accordion-body">
+                  El tiempo varía según la complejidad, generalmente entre 1 y 4 semanas.
+                  Siempre se establece un cronograma claro desde el inicio.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#flush-collapseFour"
+                        aria-expanded="false" aria-controls="flush-collapseFour">
+                  Métodos de pago
+                </button>
+              </h2>
+              <div id="flush-collapseFour" class="accordion-collapse collapse"
+                   data-bs-parent="#accordionFlushExample">
+                <div class="accordion-body">
+                  Acepto transferencia bancaria, PayPal y criptomonedas.
+                  50% al inicio y 50% al finalizar el proyecto.
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- Fin acordeón -->
+
+          <!-- Bloque CTA (Call To Action) al final del FAQ
+               bg-primary: fondo azul sólido
+               text-white: texto blanco para contraste
+               rounded-4: bordes redondeados grandes
+               p-5: padding generoso en todos los lados
+               mt-5: margen superior para separarlo del acordeón -->
+          <div class="bg-primary text-white text-center rounded-4 p-5 mt-5">
+            <h3 class="fw-bold">¿Aún tienes dudas?</h3>
+            <!-- opacity-75: baja la opacidad al 75% para que sea secundario visualmente -->
+            <p class="opacity-75">No dudes en contactarme. Siempre estoy abierto a nuevas ideas.</p>
+
+            <!-- justify-content-center: centra los botones horizontalmente
+                 flex-wrap: si no caben juntos, bajan en móvil -->
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+
+              <!-- Botón que abre el modal de contacto
+                   data-bs-toggle="modal": indica que abre un modal
+                   data-bs-target="#modalContacto": apunta al modal por su id -->
+              <button type="button"
+                      class="btn btn-light rounded-pill px-4 text-primary fw-bold"
+                      data-bs-toggle="modal"
+                      data-bs-target="#modalContacto">
+                Contactar Soporte
+              </button>
+
+              <!-- btn-outline-light: botón con borde blanco, sin relleno
+                   (sobre fondo azul se ve bien en blanco) -->
+              <a href="#" class="btn btn-outline-light rounded-pill px-4 fw-bold">
+                Agendar una llamada
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       MODAL DE CONTACTO — Ventana emergente con formulario
+       modal fade: componente modal de Bootstrap con animación de entrada
+       tabindex="-1": excluye el modal del orden de tabulación cuando está cerrado
+       aria-hidden="true": oculto para lectores de pantalla cuando está cerrado
+  ========================================================= -->
+  <div class="modal fade" id="modalContacto" tabindex="-1"
+       aria-labelledby="modalContactoLabel" aria-hidden="true">
+
+    <!-- modal-dialog: define el tamaño y posición del modal
+         modal-dialog-centered: lo centra verticalmente en la pantalla -->
+    <div class="modal-dialog modal-dialog-centered">
+
+      <!-- modal-content: la caja blanca visible del modal
+           rounded-4: bordes muy redondeados -->
+      <div class="modal-content rounded-4">
+
+        <!-- modal-header: parte superior del modal con título y botón cerrar
+             border-0: elimina la línea separadora inferior -->
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold" id="modalContactoLabel">
+            <i class="bi bi-envelope text-primary me-2"></i>
+            Contactar Soporte
+          </h5>
+          <!-- btn-close: botón X generado automáticamente por Bootstrap
+               data-bs-dismiss="modal": cierra el modal al hacer clic -->
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <!-- modal-body: área principal con el formulario
+             px-4: padding horizontal para que el contenido no toque los bordes -->
+        <div class="modal-body px-4">
+
+          <!-- mb-3: margen inferior entre cada campo del formulario -->
+          <div class="mb-3">
+            <!-- form-label: etiqueta del campo, con fw-bold para destacarla -->
+            <label class="form-label fw-bold">Nombre</label>
+            <!-- form-control: aplica los estilos de Bootstrap a los inputs
+                 rounded-3: bordes ligeramente redondeados -->
+            <input type="text" class="form-control rounded-3"
+                   placeholder="Tu nombre completo"/>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Correo electrónico</label>
+            <!-- type="email": el navegador valida que sea un formato de email válido -->
+            <input type="email" class="form-control rounded-3"
+                   placeholder="tucorreo@email.com"/>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Mensaje</label>
+            <!-- textarea: campo de texto multilínea
+                 rows="4": altura inicial de 4 líneas de texto -->
+            <textarea class="form-control rounded-3" rows="4"
+                      placeholder="¿En qué te puedo ayudar?"></textarea>
+          </div>
+
+        </div>
+
+        <!-- modal-footer: área inferior con los botones de acción
+             border-0: elimina la línea separadora superior
+             pb-4: padding inferior extra para que los botones no queden pegados al borde -->
+        <div class="modal-footer border-0 px-4 pb-4">
+          <!-- data-bs-dismiss="modal": cierra el modal sin hacer nada -->
+          <button type="button"
+                  class="btn btn-outline-secondary rounded-pill px-4"
+                  data-bs-dismiss="modal">
+            Cancelar
+          </button>
+          <button type="button" class="btn btn-primary rounded-pill px-4 fw-bold">
+            Enviar mensaje
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       FOOTER — Pie de página
+       border-top: línea separadora en la parte superior
+       py-4: padding vertical moderado
+  ========================================================= -->
+  <footer class="bg-white border-top py-4">
+
+    <!-- d-flex: flexbox para poner logo, links y copyright en una línea
+         flex-wrap: en móvil se apilan verticalmente si no caben
+         justify-content-between: distribuye los 3 grupos en los extremos y centro
+         gap-3: espacio entre los grupos cuando se apilan en móvil -->
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+
+      <!-- Logo del footer con el punto en color primario -->
+      <span class="fw-bold">YAIRA<span class="text-primary">.CH</span></span>
+
+      <!-- Links de redes sociales
+           text-decoration-none: elimina el subrayado de los enlaces
+           small: tamaño de texto reducido -->
+      <div class="d-flex gap-4">
+        <a href="#" class="text-muted text-decoration-none small">Twitter</a>
+        <a href="#" class="text-muted text-decoration-none small">LinkedIn</a>
+        <a href="#" class="text-muted text-decoration-none small">GitHub</a>
+        <a href="#" class="text-muted text-decoration-none small">Contáctame</a>
+      </div>
+
+      <!-- mb-0: elimina el margen inferior del párrafo de copyright -->
+      <p class="mb-0 text-muted small">© 2026 Yaira Creative. Todos los derechos reservados.</p>
+
+    </div>
+  </footer>
+
+
+  <!-- =========================================================
+       Bootstrap JS — FIX: bundle.min.js: incluye Bootstrap + Popper.js en un solo archivo
+       (Popper es necesario para tooltips, dropdowns y popovers)
+  ========================================================= -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
